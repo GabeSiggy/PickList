@@ -1,0 +1,9 @@
+node_modules
+dist
+dev-dist
+.env.local
+*-debug.log
+test-results
+playwright-report
+.firebase
+e2e/screenshots
