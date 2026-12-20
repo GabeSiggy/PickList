@@ -1,0 +1,37 @@
+{
+  "name": "grocery-bot",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "test": "vitest run src",
+    "test:rules": "firebase emulators:exec --only firestore --project demo-grocery-bot \"vitest run rules\"",
+    "emulators": "firebase emulators:start --project demo-grocery-bot",
+    "typecheck": "tsc -b",
+    "test:e2e": "firebase emulators:exec --only auth,firestore --project demo-grocery-bot \"playwright test\"",
+    "test:all": "npm test && npm run test:rules && npm run test:e2e",
+    "deploy": "npm run build && firebase deploy --only hosting,firestore:rules",
+    "dev:emulated": "VITE_USE_EMULATORS=true vite"
+  },
+  "dependencies": {
+    "firebase": "^13.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^6.0.0",
+    "@playwright/test": "^1.66.1",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "firebase-tools": "^16.0.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4",
+    "vite-plugin-pwa": "^2.0.0",
+    "vitest": "^5.1.2",
+    "workbox-window": "^7.4.1"
+  }
+}
